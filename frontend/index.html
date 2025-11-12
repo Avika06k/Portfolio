@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎬 Movie Watchlist</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎬 Movie Watchlist</h1>
+            <p class="subtitle">Keep track of your favorite movies</p>
+        </header>
+
+        <!-- Add Movie Form -->
+        <div class="form-container">
+            <h2>Add New Movie</h2>
+            <form id="movieForm">
+                <div class="form-group">
+                    <label for="title">Movie Title</label>
+                    <input 
+                        type="text" 
+                        id="title" 
+                        name="title" 
+                        placeholder="Enter movie title" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="genre">Genre</label>
+                    <input 
+                        type="text" 
+                        id="genre" 
+                        name="genre" 
+                        placeholder="e.g., Action, Comedy, Drama" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="releaseYear">Release Year</label>
+                    <input 
+                        type="number" 
+                        id="releaseYear" 
+                        name="releaseYear" 
+                        placeholder="e.g., 2024" 
+                        min="1800" 
+                        max="2030" 
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    ➕ Add Movie
+                </button>
+            </form>
+        </div>
+
+        <!-- Movies List -->
+        <div class="movies-section">
+            <div class="section-header">
+                <h2>My Movies</h2>
+                <span id="movieCount" class="movie-count">0 movies</span>
+            </div>
+            
+            <div id="loadingMessage" class="loading">
+                Loading movies...
+            </div>
+
+            <div id="errorMessage" class="error-message" style="display: none;">
+                ⚠️ Unable to connect to the server. Please ensure the backend is running.
+            </div>
+
+            <div id="moviesList" class="movies-list">
+                <!-- Movies will be dynamically added here -->
+            </div>
+
+            <div id="emptyMessage" class="empty-message" style="display: none;">
+                <p>📽️ No movies yet!</p>
+                <p>Add your first movie using the form above.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
